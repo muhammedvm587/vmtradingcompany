@@ -1,0 +1,65 @@
+#departments .catalog-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:24px;
+}
+#departments .catalog-search {
+  flex:1 1 17rem;
+  display:flex;
+  align-items:center;
+  position:relative;
+  background:var(--paper);
+  border:1px solid #a5b49c;
+  color:var(--deep);
+  border-radius:99px;
+}
+#departments .catalog-search:focus-within { border-color:var(--deep); box-shadow:0 0 0 3px #25623c21 }
+#departments .catalog-search > svg { position:absolute; left:17px; pointer-events:none }
+#departments #product-search {
+  background:transparent;
+  border:none;
+  outline:none;
+  padding-inline:46px;
+  border-radius:inherit;
+}
+#departments #product-search::placeholder { color:#576754 }
+#departments #product-search::-webkit-search-cancel-button { display:none }
+#departments .clear-search {
+  position:absolute;
+  right:0;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+}
+#departments .clear-search:hover { background:var(--mint) }
+#departments .filters { margin:0 }
+#departments .filter { min-height:44px }
+#departments .no-matches {
+  background:var(--paper);
+  padding:36px 20px;
+  border-radius:19px;
+  border:1px dashed #a5b49c;
+  text-align:center;
+}
+#departments .no-matches h3 { font-size:1.5rem; letter-spacing:-.03em }
+#departments .no-matches p { margin:6px 0 18px; color:var(--body) }
+#departments .product { position:relative }
+#departments .price-link::after { content:''; position:absolute; inset:0 }
+#departments .product:focus-within { border-color:var(--deep) }
+@media (prefers-reduced-motion:no-preference) {
+  #departments .price-link .icon { transition:transform .35s var(--ease-settle) }
+  #departments .product:focus-within img { transform:scale(1.045) }
+  #departments .product:focus-within .price-link .icon { transform:rotate(-15deg) }
+  @media (hover:hover) and (pointer:fine) {
+    #departments .product:hover img { transform:scale(1.065) rotate(-1deg) }
+    #departments .product:hover .price-link .icon { transform:rotate(-15deg) }
+  }
+}
+@media (max-width:700px) {
+  #departments .catalog-tools { gap:12px; margin-bottom:18px }
+}

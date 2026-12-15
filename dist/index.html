@@ -10,12 +10,15 @@
   <meta name="description" content="Shop for rice, pulses, spices and household essentials at VM Trading Company in 5th Mile, Mananthavady. Ask for wholesale prices on WhatsApp and arrange in-store pickup.">
   <title>VM Trading Company | Wholesale Groceries in Mananthavady</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23064e3b'/%3E%3Ctext x='32' y='42' fill='white' font-size='29' font-family='Arial' font-weight='900' text-anchor='middle'%3EVM%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Text:ital@1&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-serif-text-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/shop.css">
   <link rel="stylesheet" href="/assets/market.css">
+  <link rel="stylesheet" href="/assets/catalog.css">
+  <link rel="stylesheet" href="/assets/quote.css">
   <script defer src="/assets/market-motion.js"></script>
+  <script defer src="/assets/catalog.js"></script>
+  <script defer src="/assets/quote.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,35 +50,72 @@
       <div class="hero wrap">
         <div class="hero-copy">
           <div class="hero-heritage">
-            <span class="heritage-line" aria-hidden="true"></span>
-            <span>Wayanad grocer · Est. 1976</span>
+            <svg viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M15 22C6 22 1 18 1 9c9 0 14 4 14 13ZM16 18C15 8 20 3 31 2c0 9-6 15-15 16Z"/><path d="M9 16q6 4 8 10m6-16q-7 7-7 13" stroke="currentColor" fill="none" stroke-width="2.5"/></svg>
+            Wayanad grocer <span aria-hidden="true">·</span> Est. 1976
           </div>
-          <h1 id="hero-title" aria-label="Fill your basket at affordable prices.">
-            <span class="headline-line" id="hero-line-one" aria-hidden="true">Fill your basket</span>
-            <span class="headline-line accent-line" id="hero-line-two" aria-hidden="true">at affordable prices.</span>
+          <h1 id="hero-title">
+            <span class="headline-line" id="hero-line-one">Daily essentials,</span>
+            <span class="headline-line accent-line" id="hero-line-two">wholesale prices.</span>
           </h1>
           <div class="hero-description">
-            <p id="hero-description">Buying groceries for home? Ask for today’s wholesale prices on rice, pulses and cooking oil at our 5th Mile store.</p>
+            <p id="hero-description">Shop rice, spices, snacks and household essentials at 5th Mile, Mananthavady. Buy by the pack or by the case.</p>
           </div>
           <div class="hero-actions">
             <a class="btn btn-main" href="#departments"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="layout-grid"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Browse <span class="action-detail">departments</span></span></a>
-            <a class="btn btn-ghost" href="https://wa.me/919447246663" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.6a10.2 10.2 0 0 0-16 12.2L3 21.3l5.7-1.5A10.2 10.2 0 0 0 20.5 3.6Z"/><path fill="currentColor" stroke="none" d="M8.4 6.4c-.4 0-.8.2-1 .5-.6.6-.8 1.4-.6 2.3.3 1.8 2.2 4.4 4.4 5.9 1.7 1.2 3.9 1.9 5.1 1.4 1-.4 1.5-1.3 1.5-2.2 0-.2-.2-.4-.5-.6l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1-1.4-.6-2.6-1.6-3.5-3-.2-.3-.1-.5.1-.7l.8-1c.1-.2.1-.4 0-.6l-.9-2.1c-.1-.3-.3-.4-.6-.4Z"/></svg> Message us</a>
+            <a class="btn btn-ghost" href="https://wa.me/919447246663" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.6a10.2 10.2 0 0 0-16 12.2L3 21.3l5.7-1.5A10.2 10.2 0 0 0 20.5 3.6Z"/><path fill="currentColor" stroke="none" d="M8.4 6.4c-.4 0-.8.2-1 .5-.6.6-.8 1.4-.6 2.3.3 1.8 2.2 4.4 4.4 5.9 1.7 1.2 3.9 1.9 5.1 1.4 1-.4 1.5-1.3 1.5-2.2 0-.2-.2-.4-.5-.6l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1-1.4-.6-2.6-1.6-3.5-3-.2-.3-.1-.5.1-.7l.8-1c.1-.2.1-.4 0-.6l-.9-2.1c-.1-.3-.3-.4-.6-.4Z"/></svg> WhatsApp us</a>
+          </div>
+          <div class="story-controls" role="group" aria-label="Store highlights" hidden>
+            <button type="button" id="previous-story" aria-label="Previous highlight"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" id="next-story" aria-label="Next highlight"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <span class="story-number" aria-hidden="true"></span>
+            <span class="story-track" aria-hidden="true"></span>
+            <span class="story-total" aria-hidden="true"></span>
+            <button type="button" id="motion-toggle" aria-label="Pause homepage animation">
+              <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 10 7-10 7z"/></svg>
+            </button>
+            <span class="sr-only" id="story-announcement" role="status"></span>
           </div>
         </div>
         <figure class="basket-scene">
-          <div class="market-arch" aria-hidden="true"></div>
+          <div class="market-sun" aria-hidden="true"></div>
+          <svg class="harvest" viewBox="0 0 570 500" aria-hidden="true">
+            <defs>
+              <g id="leaf">
+                <path fill="#327348" d="M0 0C-3-32 17-47 49-51 48-21 36 1 0 0Z"/>
+                <path fill="#77a13d" d="M0 0C-3-32 17-47 49-51 34-30 16-11 0 0Z"/>
+                <path d="M-6 7Q8-12 39-40" fill="none" stroke="#265834" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <path id="spark" fill="currentColor" d="M0-19Q1-1 15 0 1 2 0 19-1 2-15 0-1-1 0-19Z"/>
+            </defs>
+            <g class="leaves">
+              <use href="#leaf" transform="translate(86 69) rotate(-88) scale(.94)"/>
+              <use href="#leaf" transform="translate(92 69) rotate(-27) scale(.57)"/>
+              <use href="#leaf" transform="translate(515 335) rotate(14) scale(.92)"/>
+              <use href="#leaf" transform="translate(516 343) rotate(65) scale(.54)"/>
+            </g>
+            <g class="glints" color="#ed9d23">
+              <use href="#spark" transform="translate(27 177) rotate(-10)"/>
+              <use href="#spark" transform="translate(50 157) scale(.52)"/>
+              <use href="#spark" transform="translate(412 24) scale(.8)"/>
+              <use href="#spark" transform="translate(500 430) scale(.84)"/>
+            </g>
+            <path class="rays" d="M34 332l-19 7m25 7-12 13m504-153 17-13m-13 29 22-1" fill="none" stroke="#cf4c2c" stroke-linecap="round" stroke-width="5"/>
+          </svg>
           <div class="basket-shadow" aria-hidden="true"></div>
-          <img class="basket-cutout" src="/assets/vm-basket.webp" alt="VM’s green shopping basket filled with rice, cooking oil, milk and fresh vegetables" width="950" height="940" fetchpriority="high">
+          <div class="basket-layer">
+            <img class="basket-cutout" src="/assets/vm-basket.webp" alt="VM’s green shopping basket filled with rice, cooking oil, milk and fresh vegetables" width="950" height="940" fetchpriority="high">
+          </div>
           <div class="anniversary-seal" aria-label="50 years in business">
+            <svg aria-hidden="true" viewBox="0 0 120 120">
+              <defs><path id="seal-ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+              <text><textPath href="#seal-ring" textLength="282">GOLDEN JUBILEE ✦ GOLDEN JUBILEE ✦ </textPath></text>
+            </svg>
             <span aria-hidden="true"><b>50</b><small>years</small></span>
           </div>
           <figcaption>
             <a class="store-caption" href="https://www.google.com/maps/search/?api=1&amp;query=VM+Trading+Company%2C+5th+Mile%2C+Mananthavady&amp;query_place_id=ChIJIQvCWADfpTsRyVyaqGwBJM0" target="_blank" rel="noopener noreferrer" aria-label="Find our 5th Mile store in Mananthavady on Google Maps"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="map-pin"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>5th Mile, Mananthavady</span></a>
           </figcaption>
-          <button type="button" id="motion-toggle" class="motion-toggle" hidden aria-label="Pause homepage animation" title="Pause homepage animation">
-            <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-            <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 10 7-10 7z"/></svg>
-          </button>
         </figure>
       </div>
     </section>
@@ -84,7 +124,7 @@
       <div class="stats wrap reveal">
         <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="award"><circle cx="12" cy="8" r="5.5"/><path d="m8.5 12.5-2 9 5.5-3.2 5.5 3.2-2-9"/></svg></span><div><b data-count="50" data-suffix="+">50+</b><small>years in business</small></div></div>
         <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="package"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5m-9 5v9M7.5 5.5l9 5v4"/></svg></span><div><b data-count="5000" data-suffix="+">5,000+</b><small>products</small></div></div>
-        <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="badge-check"><path d="m12 2 3 2 3.5.5.9 3.4 2 3.1-1.6 3.4-.4 3.7-3.5 1.1L12 22l-3.4-2.2-3.5-1.1-.4-3.7L3 11l2-3.1.8-3.4L9 4Z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg></span><div><b>100%</b><small>genuine brands</small></div></div>
+        <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="badge-check"><path d="m12 2 3 2 3.5.5.9 3.4 2 3.1-1.6 3.4-.4 3.7-3.5 1.1L12 22l-3.4-2.2-3.5-1.1-.4-3.7L3 11l2-3.1.8-3.4L9 4Z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg></span><div><b data-count="100" data-suffix="%">100%</b><small>genuine brands</small></div></div>
         <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg></span><div><b>Wholesale</b><small>prices for everyone</small></div></div>
       </div>
     </section>
@@ -93,6 +133,7 @@
       <header class="section-head reveal"><h2 id="why-title">Why shop <em>with VM?</em></h2><p class="section-lead">Whether you run a kirana store, feed a crowd or cook for your family, you can buy in quantities that suit you.</p></header>
       <div class="bento">
         <article class="tile feature reveal">
+          <div class="hillscape" aria-hidden="true"></div>
           <div class="ticket" aria-hidden="true"><strong>1976</strong><span>Our first year</span></div>
           <div><h3>Direct from mills and brands</h3><p>We’ve worked with mills and brands since 1976. Buying directly helps us keep staples in stock and prices affordable.</p></div>
         </article>
@@ -105,51 +146,66 @@
     <section class="departments section" id="departments" aria-labelledby="dept-title">
       <div class="wrap">
         <header class="section-head reveal"><h2 id="dept-title">Browse our <em>departments</em></h2><p class="section-lead">Pick a department, explore what’s on the shelf and ask us for today’s prices.</p></header>
-        <div class="filters" role="group" aria-label="Filter departments">
-          <button type="button" class="filter" data-filter="All" aria-pressed="true">All</button>
-          <button type="button" class="filter" data-filter="Staples &amp; Grains" aria-pressed="false">Staples &amp; Grains</button>
-          <button type="button" class="filter" data-filter="Spices &amp; Oils" aria-pressed="false">Spices &amp; Oils</button>
-          <button type="button" class="filter" data-filter="Snacks &amp; Drinks" aria-pressed="false">Snacks &amp; Drinks</button>
-          <button type="button" class="filter" data-filter="Home &amp; Personal Care" aria-pressed="false">Home &amp; Personal Care</button>
+        <div class="catalog-tools" role="search" aria-label="Departments" hidden>
+          <div class="catalog-search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="product-search" aria-label="Search products" placeholder="Search rice, tea, soap…" aria-controls="product-grid" maxlength="80">
+            <button type="button" class="clear-search" aria-label="Clear search" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+            </button>
+          </div>
+          <div class="filters" role="group" aria-label="Filter departments">
+            <button type="button" class="filter" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="Staples &amp; Grains" aria-pressed="false">Staples &amp; Grains</button>
+            <button type="button" class="filter" data-filter="Spices &amp; Oils" aria-pressed="false">Spices &amp; Oils</button>
+            <button type="button" class="filter" data-filter="Snacks &amp; Drinks" aria-pressed="false">Snacks &amp; Drinks</button>
+            <button type="button" class="filter" data-filter="Home &amp; Personal Care" aria-pressed="false">Home &amp; Personal Care</button>
+          </div>
         </div>
         <p class="sr-only" id="filter-status" role="status"></p>
-        <div class="products">
-          <article class="product reveal" data-category="Staples &amp; Grains">
+        <div class="no-matches" hidden>
+          <h3>No matching products</h3>
+          <p>Try another item or browse all departments.</p>
+          <button class="btn btn-main" type="button">Show all departments</button>
+        </div>
+        <div class="products" id="product-grid">
+          <article class="product reveal" data-category="Staples &amp; Grains" data-keywords="lentils dal dhal atta grains staples അരി പരിപ്പ് മാവ്">
             <div class="product-art"><img src="/assets/rice-pulses-flour.webp" width="508" height="508" alt="Rice, lentils and flour in retail packs" loading="lazy" decoding="async"></div>
             <div class="product-body"><span class="cat">Staples &amp; Grains</span><h3>Rice, Pulses &amp; Flour</h3>
               <a class="price-link" href="#quote" aria-label="Ask for prices on Rice, Pulses &amp; Flour"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg> Ask for prices</a>
             </div>
           </article>
-          <article class="product reveal" data-category="Spices &amp; Oils">
+          <article class="product reveal" data-category="Spices &amp; Oils" data-keywords="sunflower masala എണ്ണ മസാല">
             <div class="product-art"><img src="/assets/spices-oils.webp" width="508" height="508" alt="Golden cooking oils and packaged spices" loading="lazy" decoding="async"></div>
             <div class="product-body"><span class="cat">Spices &amp; Oils</span><h3>Spices &amp; Cooking Oils</h3>
               <a class="price-link" href="#quote" aria-label="Ask for prices on Spices &amp; Cooking Oils"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg> Ask for prices</a>
             </div>
           </article>
-          <article class="product reveal" data-category="Snacks &amp; Drinks">
+          <article class="product reveal" data-category="Snacks &amp; Drinks" data-keywords="beverages ജ്യൂസ്">
             <div class="product-art"><img src="/assets/juices-drinks.webp" width="508" height="508" alt="Colourful cartons and bottles of soft drinks" loading="lazy" decoding="async"></div>
             <div class="product-body"><span class="cat">Snacks &amp; Drinks</span><h3>Juices &amp; Soft Drinks</h3>
               <a class="price-link" href="#quote" aria-label="Ask for prices on Juices &amp; Soft Drinks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg> Ask for prices</a>
             </div>
           </article>
-          <article class="product reveal" data-category="Home &amp; Personal Care">
+          <article class="product reveal" data-category="Home &amp; Personal Care" data-keywords="home detergent cleaner അലക്ക്">
             <div class="product-art"><img src="/assets/laundry-cleaning.webp" width="508" height="508" alt="Detergent bottles, refill packs and clean towels" loading="lazy" decoding="async"></div>
             <div class="product-body"><span class="cat">Home &amp; Personal Care</span><h3>Laundry &amp; Cleaning</h3>
               <a class="price-link" href="#quote" aria-label="Ask for prices on Laundry &amp; Cleaning"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg> Ask for prices</a>
             </div>
           </article>
-          <article class="product reveal" data-category="Snacks &amp; Drinks">
+          <article class="product reveal" data-category="Snacks &amp; Drinks" data-keywords="biscuits cookies ചായ കാപ്പി ബിസ്കറ്റ്">
             <div class="product-art"><img src="/assets/snacks-tea-coffee.webp" width="508" height="508" alt="Packaged biscuits, snacks, coffee and tea" loading="lazy" decoding="async"></div>
             <div class="product-body"><span class="cat">Snacks &amp; Drinks</span><h3>Snacks, Tea &amp; Coffee</h3>
               <a class="price-link" href="#quote" aria-label="Ask for prices on Snacks, Tea &amp; Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg> Ask for prices</a>
             </div>
           </article>
-          <article class="product reveal" data-category="Home &amp; Personal Care">
+          <article class="product reveal" data-category="Home &amp; Personal Care" data-keywords="hand wash handwash soap toiletries shampoo സോപ്പ്">
             <div class="product-art"><img src="/assets/personal-care.webp" width="508" height="508" alt="Hand wash, soap and everyday toiletries" loading="lazy" decoding="async"></div>
             <div class="product-body"><span class="cat">Home &amp; Personal Care</span><h3>Personal Care</h3>
               <a class="price-link" href="#quote" aria-label="Ask for prices on Personal Care"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="tags"><path d="m3 3 7 .2 10 10-7 7L3 10V3Z"/><circle cx="7" cy="7" r="1"/><path d="m14 3 8 8"/></svg> Ask for prices</a>
             </div>
-          </article></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -168,14 +224,37 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="map-pin"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
               <address class="store-address"><strong id="store-location-title">VM Trading Company, 5th Mile</strong>Anjaam Mile, Mananthavady<br>Wayanad, Kerala 670645</address>
             </div>
-            <iframe class="store-map" title="Map showing VM Trading Company at 5th Mile" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3906.2132931347146!2d76.018744!3d11.750019!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba5df0058c20b21%3A0xcd24016ca89a5cc9!2sVM%20TRADING%20COMPANY!5e0!3m2!1sen!2sus!4v1796901444279!5m2!1sen!2sus" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <button type="button" class="map-toggle" aria-expanded="false" aria-controls="map-view" hidden>
+              <svg viewBox="0 0 86 62" aria-hidden="true">
+                <path fill="#b2d6a2" d="M3 58 9 17l22-6-3 40Z"/>
+                <path fill="#f6cb66" d="m31 11 26 7 3 40-32-7Z"/>
+                <path fill="#8bb589" d="m57 18 20-7 7 40-24 7Z"/>
+                <path d="m12 45 13-7 23 8 26-10" fill="none" stroke="white" stroke-width="2.8" stroke-dasharray="5 3"/>
+                <g class="map-marker">
+                  <path fill="#ba402e" stroke="#fffcf2" stroke-width="2" d="M48 43C44 39 32 26 32 18a16 16 0 1 1 32 0c0 8-12 21-16 25Z"/>
+                  <circle cx="48" cy="18" r="6" fill="#fffcf2"/>
+                </g>
+              </svg>
+              <span>Show store map</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="map-view" hidden>
+              <template>
+              <iframe class="store-map" title="Map showing VM Trading Company at 5th Mile" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3906.2132931347146!2d76.018744!3d11.750019!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba5df0058c20b21%3A0xcd24016ca89a5cc9!2sVM%20TRADING%20COMPANY!5e0!3m2!1sen!2sus!4v1796901444279!5m2!1sen!2sus" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </template>
+            </div>
             <a class="map-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=VM+Trading+Company,+Anjaam+Mile,+Kerala+670645&amp;destination_place_id=ChIJIQvCWADfpTsRyVyaqGwBJM0" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a>
             <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="clock-3"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h5"/></svg> <span>Call for opening hours before you visit.</span></div>
           </section>
         </div>
         <div class="quote reveal" id="quote">
-          <h3>Pickup orders and quotes</h3>
-          <form id="quote-form">
+          <h3 id="quote-title" tabindex="-1">Pickup orders &amp; quotes</h3>
+          <noscript>Please call the store or use the WhatsApp link to share your list.</noscript>
+          <ol class="request-steps" aria-label="Request progress" hidden>
+            <li aria-current="step"><span>1</span> Details</li>
+            <li><span>2</span> Review</li>
+          </ol>
+          <form id="quote-form" aria-labelledby="quote-title" hidden>
             <div class="fields">
               <div class="field"><label for="request-type">Request type</label><span class="select-wrap"><select name="requestType" id="request-type"><option value="pickup">Pickup order</option><option value="quote">Wholesale quote</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"/></svg></span></div>
               <div class="field"><label for="department">Department</label><span class="select-wrap"><select name="department" id="department" required><option value="">Select a department</option><option>All departments</option><option>Staples &amp; Grains</option><option>Spices &amp; Oils</option><option>Snacks &amp; Drinks</option><option>Home &amp; Personal Care</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"/></svg></span></div>
@@ -185,10 +264,16 @@
               <label class="field"><span>Place <em id="place-optional" hidden>(optional)</em></span><input name="place" autocomplete="address-level2" required maxlength="100" placeholder="Your town or locality"></label>
               <label class="field full">Items or message<textarea name="items" required maxlength="1500" rows="3" placeholder="For example, five 25 kg bags of rice and two cases of cooking oil"></textarea></label>
             </div>
-            <p class="form-help">We’ll use these details to prepare a WhatsApp message for you to review and send.</p>
-            <button class="btn btn-main" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.6a10.2 10.2 0 0 0-16 12.2L3 21.3l5.7-1.5A10.2 10.2 0 0 0 20.5 3.6Z"/><path fill="currentColor" stroke="none" d="M8.4 6.4c-.4 0-.8.2-1 .5-.6.6-.8 1.4-.6 2.3.3 1.8 2.2 4.4 4.4 5.9 1.7 1.2 3.9 1.9 5.1 1.4 1-.4 1.5-1.3 1.5-2.2 0-.2-.2-.4-.5-.6l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1-1.4-.6-2.6-1.6-3.5-3-.2-.3-.1-.5.1-.7l.8-1c.1-.2.1-.4 0-.6l-.9-2.1c-.1-.3-.3-.4-.6-.4Z"/></svg> Prepare my message</button>
+            <p class="form-help">Check your list on the next screen before opening WhatsApp.</p>
+            <button class="btn btn-main" type="submit">
+              Review my request
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
           </form>
-          <div id="ready" hidden tabindex="-1" aria-labelledby="ready-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="badge-check"><path d="m12 2 3 2 3.5.5.9 3.4 2 3.1-1.6 3.4-.4 3.7-3.5 1.1L12 22l-3.4-2.2-3.5-1.1-.4-3.7L3 11l2-3.1.8-3.4L9 4Z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg><h4 id="ready-title">Your message is ready</h4><p>Review your message in WhatsApp and tap Send to share it with the store.</p>
+          <div id="ready" hidden>
+            <h4 id="ready-title" tabindex="-1">Review your WhatsApp message</h4>
+            <p id="request-preview" dir="auto"></p>
+            <p>Tap Send in WhatsApp to share this request with VM Trading Company.</p>
             <div class="ready-actions"><a id="send-request" class="btn btn-main" target="_blank" rel="noopener noreferrer" href="https://wa.me/919447246663"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.6a10.2 10.2 0 0 0-16 12.2L3 21.3l5.7-1.5A10.2 10.2 0 0 0 20.5 3.6Z"/><path fill="currentColor" stroke="none" d="M8.4 6.4c-.4 0-.8.2-1 .5-.6.6-.8 1.4-.6 2.3.3 1.8 2.2 4.4 4.4 5.9 1.7 1.2 3.9 1.9 5.1 1.4 1-.4 1.5-1.3 1.5-2.2 0-.2-.2-.4-.5-.6l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1-1.4-.6-2.6-1.6-3.5-3-.2-.3-.1-.5.1-.7l.8-1c.1-.2.1-.4 0-.6l-.9-2.1c-.1-.3-.3-.4-.6-.4Z"/></svg> Open WhatsApp</a><button class="edit" type="button" id="edit-request">Edit my request</button></div>
           </div>
         </div>
@@ -208,7 +293,9 @@
       </div>
       <div class="jubilee" aria-label="Celebrating 50 years"><b>50</b><small>Golden<br>Jubilee</small></div>
     </div>
-    <p class="footer-bottom">© 2026 VM Trading Company. All rights reserved.</p>
+    <div class="footer-bottom"><p>© 2026 VM Trading Company. All rights reserved.</p>
+      <a href="#home">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
   </div></footer>
   <nav class="mobile-shortcuts" aria-label="Store shortcuts">
     <a href="#departments"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="layout-grid"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Browse</a>
@@ -240,78 +327,10 @@
         if (event.matches && menu.open) menu.close();
       });
 
-      const cards = [...document.querySelectorAll('.product')];
-      const filters = [...document.querySelectorAll('.filter')];
-      filters.forEach(button => button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        filters.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-        cards.forEach(card => { card.hidden = filter !== 'All' && card.dataset.category !== filter; });
-        const count = cards.filter(card => !card.hidden).length;
-        document.querySelector('#filter-status').textContent = count + (count === 1 ? ' group shown.' : ' groups shown.');
-      }));
-
-      const form = document.querySelector('#quote-form');
-      const ready = document.querySelector('#ready');
-      const requestType = form.elements.requestType;
-      const place = form.elements.place;
-      const phone = form.elements.phone;
-      const department = form.elements.department;
-      const message = form.elements.items;
-      function updatePlaceRequirement() {
-        place.required = requestType.value === 'pickup';
-        document.querySelector('#place-optional').hidden = place.required;
-        place.setCustomValidity('');
-      }
-      requestType.addEventListener('change', updatePlaceRequirement);
-      updatePlaceRequirement();
-
-      function showForm() {
-        ready.hidden = true;
-        form.hidden = false;
-      }
-      document.querySelectorAll('.pickup-link, .price-link').forEach(link => link.addEventListener('click', () => {
-        const product = link.closest('.product');
-        requestType.value = product ? 'quote' : 'pickup';
-        if (product) department.value = product.dataset.category;
-        updatePlaceRequirement();
-        showForm();
-      }));
-      document.querySelector('#edit-request').addEventListener('click', () => {
-        showForm();
-        message.focus();
-      });
-      [phone, place, message, form.elements.name].forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const name = form.elements.name.value.trim();
-        const business = form.elements.business.value.trim();
-        const locality = place.value.trim();
-        if (place.required && !locality) place.setCustomValidity('Enter your town or locality.');
-        const digits = phone.value.replace(/\D/g, '');
-        if (!name) form.elements.name.setCustomValidity('Enter your name.');
-        if (!/^[+0-9\s().-]+$/.test(phone.value) || digits.length < 7 || digits.length > 15) phone.setCustomValidity('Enter a valid phone number, including the country code if needed.');
-        if (!message.value.trim()) message.setCustomValidity('Add at least one item or a short message.');
-        if (!form.reportValidity()) return;
-        const greeting = requestType.value === 'pickup'
-          ? 'Hello! I’d like to order the items below for pickup at 5th Mile. Please confirm prices, availability and a pickup time.'
-          : 'Hello! Could you share your wholesale prices for the items below?';
-        const lines = [greeting, '', 'Name: ' + name];
-        if (business) lines.push('Shop or business: ' + business);
-        lines.push('Phone: ' + phone.value.trim());
-        if (locality) lines.push('Place: ' + locality);
-        lines.push('Department: ' + department.value, '', 'Items or message:', message.value.trim());
-        const url = new URL('https://wa.me/919447246663');
-        url.searchParams.set('text', lines.join('\n'));
-        document.querySelector('#send-request').href = url.href;
-        form.hidden = true;
-        ready.hidden = false;
-        ready.focus();
-      });
-
       const formatCount = new Intl.NumberFormat('en-IN');
       function animateCount(node) {
         const target = Number(node.dataset.count);
-        const suffix = node.dataset.suffix;
+        const suffix = node.dataset.suffix || '';
         const start = performance.now();
         function frame(now) {
           const fraction = Math.min(1, (now - start) / 850);
@@ -335,6 +354,13 @@
         }, {threshold:0});
         document.querySelectorAll('.reveal,[data-count]').forEach(item => observer.observe(item));
         document.documentElement.classList.add('scroll-reveals');
+      }
+      // The contact section already provides a chat button beside the order form.
+      if ('IntersectionObserver' in window) {
+        const shortcut = document.querySelector('.quick-chat');
+        new IntersectionObserver(([entry]) => {
+          shortcut.hidden = entry.isIntersecting;
+        }).observe(document.querySelector('#contact'));
       }
       const links = [...document.querySelectorAll('.nav-links a')];
       const sections = links.map(link => ({link, section:document.querySelector(link.hash)}))

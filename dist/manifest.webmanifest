@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "VM Trading Company",
+  "short_name": "VM Trading",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#064e3b",
+  "background_color": "#fdfefb",
+  "icons": [
+    {
+      "src": "/icons/vm-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/vm-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
